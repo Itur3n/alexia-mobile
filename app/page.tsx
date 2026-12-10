@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  Activity, Bell, BookOpen, CalendarDays, CheckSquare, ChevronRight,
+  Activity, Bell, BookOpen, CalendarDays, CheckSquare, ChevronRight, ExternalLink,
   CircleHelp, FileText, GraduationCap, Home, Images, Link2, Menu,
   MessageSquare, MoreHorizontal, Search, Settings, X, LayoutGrid,
   Clock3, Users, ClipboardList, UserRound, PanelLeftClose
@@ -41,7 +41,7 @@ function EmptyState({ title, description }: { title: string; description: string
       <div className="empty-icon"><FileText size={23} /></div>
       <h3>{title}</h3>
       <p>{description}</p>
-      <span className="demo-note">La conexión con Alexia está pendiente de autorización.</span>
+      <span className="demo-note">Los datos reales aparecerán cuando exista un método de conexión compatible y autorizado.</span>
     </div>
   );
 }
@@ -105,7 +105,7 @@ export default function Dashboard() {
                 <div><p className="eyebrow">TU ESPACIO ESCOLAR</p><h1>Visión general</h1><p className="muted">Accede rápidamente a las secciones de tu Alexia.</p></div>
                 <div className="welcome-icon"><GraduationCap size={30} /></div>
               </div>
-              <div className="notice"><div className="notice-icon"><Activity size={18} /></div><div><strong>Interfaz de demostración</strong><p>Estamos preparando la conexión autorizada con Alexia. Todavía no se muestran datos personales ni calificaciones reales.</p></div></div>
+              <div className="notice"><div className="notice-icon"><Activity size={18} /></div><div><strong>Conexión con Alexia pendiente</strong><p>Esta web está protegida con una contraseña propia. La sesión de Alexia se abre siempre en su página oficial; todavía no se importan notas ni datos personales automáticamente.</p><a className="alexia-link" href="https://web2.alexiaedu.com/ACWeb/LogOn.aspx?key=32bs6D%2fTuik%3d" target="_blank" rel="noopener noreferrer">Abrir Alexia oficial <ExternalLink size={13}/></a></div></div>
               <div className="section-heading"><div><h2>Accesos rápidos</h2><p>Tus herramientas académicas</p></div><span className="count-pill">11 secciones</span></div>
               <div className="quick-grid">
                 {sections.filter((item) => item.name !== "Inicio").map(({ name, icon: Icon }, index) => (
@@ -130,7 +130,7 @@ export default function Dashboard() {
                 <>
                   <div className="search-box"><Search size={18}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar asignaturas..." aria-label="Buscar asignaturas"/></div>
                   <div className="subject-list large-list">{filteredSubjects.map((subject, index) => <button key={subject} className="subject-row" onClick={() => setActive("Seguimiento diario")}><div className="subject-avatar">{index + 1}</div><span>{subject}</span><ChevronRight size={17}/></button>)}</div>
-                  <p className="helper-text">Listado orientativo basado en las asignaturas visibles en la captura compartida. Se sustituirá por los datos reales cuando exista conexión autorizada.</p>
+                  <p className="helper-text">Contenido de demostración. No representa tus asignaturas ni tus calificaciones reales.</p>
                 </>
               ) : active === "Agenda" ? (
                 <div className="calendar-card"><div className="calendar-head"><div><h2>Agenda</h2><p>Calendario académico</p></div><CalendarDays size={23}/></div><div className="calendar-placeholder"><CalendarDays size={30}/><strong>Calendario pendiente de conexión</strong><span>Los eventos y fechas se cargarán desde Alexia cuando tengamos acceso autorizado.</span></div></div>
